@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf5ef">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+
+  <title>A uchun — samimiy bir xat 💌</title>
+  <meta name="description" content="Sen uchun yozilgan kichik bir maktub. Bir daqiqa vaqt ajratib o‘qib ko‘r.">
+
+  <!-- Telegram / ijtimoiy tarmoqlar uchun ulashish kartasi -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A uchun">
+  <meta property="og:title" content="A uchun — samimiy bir xat 💌">
+  <meta property="og:description" content="Sen uchun yozilgan kichik bir maktub. Bir daqiqa vaqt ajratib o‘qib ko‘r.">
+  <meta property="og:url" content="https://oybekyunusov.github.io/dear-a/">
+  <meta property="og:image" content="https://oybekyunusov.github.io/dear-a/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A uchun samimiy xat">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://oybekyunusov.github.io/dear-a/">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238b1e3f'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e7c38f' stroke-width='1.5'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23fbeedb'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="icon-180.png">
+
+  <link rel="preload" href="fonts/CormorantGaramond-normal-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Manrope-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <!-- Orqa fondagi yengil nurlar va gulbarglar -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+    <span class="glow glow-3"></span>
+  </div>
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- SVG ikonkalar -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2s-7.4-4.6-9.1-9.2C1.6 7.4 3.9 4.2 7.3 4.2c1.9 0 3.5 1.1 4.7 2.7 1.2-1.6 2.8-2.7 4.7-2.7 3.4 0 5.7 3.2 4.4 6.8-1.7 4.6-9.1 9.2-9.1 9.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-rose" viewBox="0 0 24 24">
+      <path d="M12 21v-8m0 4c-2.8 0-4.5-1.4-5-3.5 2.3-.4 4 .5 5 2.5Zm0-2c2.8 0 4.5-1.4 5-3.5-2.3-.4-4 .5-5 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 3.5c2.6 0 4.5 1.8 4.5 4.2 0 2.6-2.1 4.3-4.5 4.3s-4.5-1.7-4.5-4.3c0-2.4 1.9-4.2 4.5-4.2Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 6.2c1.1 0 1.9.8 1.9 1.8 0 1.1-.8 1.8-1.9 1.8s-1.9-.7-1.9-1.8c0-1 .8-1.8 1.9-1.8Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M19 3v4M17 5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="M20.5 3.5 3.2 10.4c-.8.3-.8 1.4.1 1.7l5.5 1.8 1.8 5.5c.3.9 1.4.9 1.7.1l6.9-17.3c.3-.8-.5-1.5-1.3-1.3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m8.8 14 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24">
+      <path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- KIRISH: KONVERT -->
+  <section class="intro-overlay" id="intro" aria-label="Xatni ochish">
+    <svg class="intro-branch intro-branch-left" viewBox="0 0 120 260" aria-hidden="true">
+      <path d="M20 250C35 180 65 110 105 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M45 180c-20-5-28-18-26-30 16 2 26 12 26 30Zm18-45c-18-8-24-22-20-34 15 4 23 16 20 34Zm25-52c-14-10-17-24-11-35 12 7 17 18 11 35Z" fill="currentColor" opacity=".45"/>
+      <path d="M62 145c18-2 29-12 30-25-16-1-27 7-30 25Zm25-55c16-4 24-15 22-27-13 2-22 11-22 27Z" fill="currentColor" opacity=".35"/>
+    </svg>
+    <svg class="intro-branch intro-branch-right" viewBox="0 0 120 260" aria-hidden="true">
+      <path d="M20 250C35 180 65 110 105 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M45 180c-20-5-28-18-26-30 16 2 26 12 26 30Zm18-45c-18-8-24-22-20-34 15 4 23 16 20 34Zm25-52c-14-10-17-24-11-35 12 7 17 18 11 35Z" fill="currentColor" opacity=".45"/>
+      <path d="M62 145c18-2 29-12 30-25-16-1-27 7-30 25Zm25-55c16-4 24-15 22-27-13 2-22 11-22 27Z" fill="currentColor" opacity=".35"/>
+    </svg>
+
+    <div class="intro-inner">
+      <p class="eyebrow intro-eyebrow">Faqat senga · maxsus yuborildi</p>
+
+      <div class="envelope-scene" id="envelope-scene">
+        <button type="button" class="envelope-btn" id="open-envelope-btn" aria-label="Muhrni buzib, xatni ochish">
+          <span class="envelope-shadow" aria-hidden="true"></span>
+          <span class="envelope" aria-hidden="true">
+            <span class="env-body">
+              <span class="env-back"></span>
+              <span class="env-letter-peek">
+                <span class="peek-line wide"></span>
+                <span class="peek-line"></span>
+                <span class="peek-heart">♥</span>
+              </span>
+              <span class="env-front-left"></span>
+              <span class="env-front-right"></span>
+              <span class="env-pocket"></span>
+            </span>
+            <span class="env-flap">
+              <span class="flap-outer"></span>
+              <span class="flap-inner"></span>
+            </span>
+            <span class="wax-seal">
+              <span class="wax-inner" id="seal-initial">A</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <h1 class="intro-title">Senga kichik bir xat bor, <em id="intro-initial">A</em></h1>
+      <p class="intro-sub">O‘qib chiqish uchun muhrni yoki tugmani bos</p>
+      <button type="button" class="btn btn-primary btn-lg intro-open-cta" id="intro-open-cta">
+        <span>Xatni ochish</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+      </button>
+      <p class="intro-hint">
+        <span class="sound-dot" aria-hidden="true"></span>
+        Ovozli qo‘shiq bilan ochiladi — telefon ovozini yoqib qo‘y 🎧
+      </p>
+    </div>
+  </section>
+
+  <!-- YUQORI PANEL -->
+  <header class="top-bar" id="top-bar">
+    <a href="#hero" class="mini-brand" aria-label="Boshiga qaytish">
+      <span class="mini-mono js-initial">A</span>
+      <span class="mini-word">uchun</span>
+    </a>
+    <button type="button" class="music-toggle" id="music-toggle" aria-pressed="true" aria-label="Musiqani o‘chirish">
+      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music-label" id="music-label">Ovoz bor</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. ASOSIY -->
+    <section class="section hero-section" id="hero">
+      <div class="hero-card-wrap reveal">
+        <div class="monogram-orbit" aria-hidden="true">
+          <span class="orbit-ring"></span>
+          <span class="orbit-star star-a">✦</span>
+          <span class="orbit-star star-b">✦</span>
+          <span class="monogram-medallion js-initial">A</span>
+        </div>
+
+        <p class="eyebrow">Senga aytmoqchi bo‘lgan so‘zlarim</p>
+        <h2 class="hero-title">
+          <span class="hero-name js-name">A,</span>
+          <em>seni xafa qilganim</em> uchun uzr so‘rayman.
+        </h2>
+        <p class="hero-lead">
+          Bu yerda bahonalar ham, ulkan va’dalar ham yo‘q — faqat chin dildan aytilgan bir necha so‘z bor.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-scroll-to="#letter">
+            <span>Maktubni o‘qish</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </button>
+        </div>
+        <p class="hero-footnote">Pastga sekin-sikin surib chiq <span aria-hidden="true">↓</span></p>
+      </div>
+    </section>
+
+    <!-- 2. XAT -->
+    <section class="section" id="letter">
+      <div class="section-head reveal">
+        <p class="section-kicker">01 · Maktub</p>
+        <h2 class="section-title">Yurakdan yozilgan xat</h2>
+      </div>
+
+      <article class="paper-letter reveal" aria-label="Samimiy xat">
+        <div class="letter-post">
+          <div class="postmark" aria-hidden="true">
+            <span>SAMIMIY</span>
+            <strong>Uzr</strong>
+            <span>♥</span>
+          </div>
+          <div class="stamp" aria-hidden="true">
+            <span class="stamp-inner js-initial">A</span>
+          </div>
+        </div>
+
+        <div class="letter-rule" aria-hidden="true"><span>❦</span></div>
+
+        <p class="letter-salutation" id="letter-salutation">Azizim,</p>
+        <div class="letter-body" id="letter-body">
+          <p>A, bu xatni senga yozayotib, ichimda ming xil his bor. Lekin eng kuchlisi — seni xafa qilganim uchun chuqur afsuslanish.</p>
+          <p>Bahona qidirmayman va «o‘zing ham tushunishing kerak» demayman. Xato qilgan bo‘lsam — xatoyimni tan olaman. Sening xafa bo‘lishing bejiz emas, buni tushunaman va hurmat qilaman.</p>
+          <p>Seni kulganda ko‘rish — mening eng sevimli manzaram. Hozir sening yuzingdagi xafalik menga og‘ir kelmoqda, chunki buni keltirib chiqargan odam o‘zim ekanman.</p>
+          <p>Seni shoshirtmayman. Xafa bo‘lganingni o‘tishi uchun vaqt kerak bo‘lsa — kutaman. Tayyor bo‘lganingda esa bir choy ichib, yurakdan gaplashishimizni juda xohlayman.</p>
+        </div>
+
+        <div class="letter-signature">
+          <p class="sig-prefix" id="signature-prefix">Xatoni tan olgan, samimiy uzr so‘raydigan</p>
+          <p class="sig-name" id="letter-signature">Oybek</p>
+          <p class="sig-date">Seni o‘ylab yozilgan kun</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- POETIK AJRATGICH -->
+    <div class="poetic-divider reveal" aria-label="Iqtibos">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <blockquote>
+        <span class="js-initial">A</span> — alifboning birinchi harfi. Va mening eng chiroyli hikoyam ham aynan shu harfdan boshlanadi.
+      </blockquote>
+    </div>
+
+    <!-- 3. SABABLAR -->
+    <section class="section" id="reasons">
+      <div class="section-head reveal">
+        <p class="section-kicker">02 · Sevgi</p>
+        <h2 class="section-title">Seni sevishimning sabablari</h2>
+        <p class="section-sub">Kartalarni bosib ochib ko‘r</p>
+      </div>
+      <div class="reasons-grid" id="reasons-grid"></div>
+    </section>
+
+    <!-- 4. YURAKNI USHLAB TURISH -->
+    <section class="section" id="mend">
+      <div class="mend-card reveal">
+        <p class="section-kicker">03 · Kichik fikr</p>
+        <h2 class="section-title">Ko‘nglingni biroz yumshataymi?</h2>
+        <p class="mend-lead" id="mend-lead">Barmoqingni yurak ustida bir necha soniya ushlab tur — samimiyatim shu yurakda.</p>
+
+        <div class="heart-hold-stage" id="heart-stage">
+          <svg class="hold-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-track" cx="100" cy="100" r="88"/>
+            <circle class="ring-fill" id="hold-ring-fill" cx="100" cy="100" r="88"/>
+          </svg>
+          <button type="button" class="heal-heart-btn" id="heal-heart" aria-label="Yurakni ushlab turish">
+            <svg viewBox="0 0 120 110" class="big-heart-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d94b6c"/>
+                  <stop offset="100%" stop-color="#8b1e3f"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 102C60 102 6 68 6 33C6 14 20 4 35 4C47 4 55 11 60 20C65 11 73 4 85 4C100 4 114 14 114 33C114 68 60 102 60 102Z" fill="url(#heartGrad)"/>
+              <path d="M60 102C60 102 6 68 6 33C6 14 20 4 35 4C47 4 55 11 60 20C65 11 73 4 85 4C100 4 114 14 114 33C114 68 60 102 60 102Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+              <ellipse cx="32" cy="28" rx="10" ry="6" transform="rotate(-28 32 28)" fill="rgba(255,255,255,.28)"/>
+            </svg>
+            <span class="heal-center-label" id="heal-center-label">Bosib tur</span>
+          </button>
+        </div>
+
+        <div class="heal-reveal" id="heal-reveal" hidden>
+          <p class="heal-reveal-title">Bu yurak faqat seniki 🤍</p>
+          <p class="heal-reveal-text">U xafa bo‘lganingda ham seni sevishdan to‘xtamaydi. Ko‘nglingdagi og‘irlik asta-sekin yengillashsin — men esa mehrimni ish bilan isbotlayman.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KUPONLAR -->
+    <section class="section" id="coupons">
+      <div class="section-head reveal">
+        <p class="section-kicker">04 · Uzr kuponlari</p>
+        <h2 class="section-title">Muddati cheklanmagan</h2>
+        <p class="section-sub">Yoqtirganingni bos — kupon seniki bo‘ladi</p>
+      </div>
+
+      <div class="coupons-list" id="coupons-list"></div>
+
+      <div class="coupon-action reveal" id="coupon-action" hidden>
+        <p class="coupon-selected-note" id="coupon-selected-note"></p>
+        <button type="button" class="btn btn-primary btn-block" id="send-coupons-btn">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+          <span>Kuponlarni yuborish</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. HISLAR / JAVOB -->
+    <section class="section final-section" id="feelings">
+      <div class="final-card reveal">
+        <p class="section-kicker">05 · Endi senga bog‘liq</p>
+        <h2 class="section-title">Hozir qanday his qilyapsan?</h2>
+        <p class="section-sub final-sub">Istalgan variant to‘g‘ri. Men javobingni hurmat qilaman.</p>
+
+        <div class="feelings-actions" role="group" aria-label="Hisni tanlash">
+          <button type="button" class="feel-btn feel-primary" data-feel="forgive">
+            <span class="feel-emoji" aria-hidden="true">🤍</span>
+            <span>Kechirdim</span>
+          </button>
+          <button type="button" class="feel-btn" data-feel="upset">
+            <span class="feel-emoji" aria-hidden="true">🌧</span>
+            <span>Hali biroz xafaman</span>
+          </button>
+          <button type="button" class="feel-btn" data-feel="talk">
+            <span class="feel-emoji" aria-hidden="true">💬</span>
+            <span>Bir narsa demoqchiman</span>
+          </button>
+        </div>
+
+        <div class="feel-panels" aria-live="polite">
+          <div class="feel-panel" id="panel-forgive" hidden>
+            <div class="panel-icon" aria-hidden="true">🌸</div>
+            <h3>Rahmat, <span class="js-name-nocomma">A</span></h3>
+            <p>Bu mening uchun eng katta quvonch. Seni yana kulganda ko‘rish uchun mehrimni har kuni ko‘rsataman. O‘zingni aziz bilganing uchun rahmat.</p>
+            <button type="button" class="btn btn-primary btn-block" data-share-template="forgive">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              <span>Unga «kechirdim» deb yuborish</span>
+            </button>
+          </div>
+
+          <div class="feel-panel" id="panel-upset" hidden>
+            <div class="panel-icon" aria-hidden="true">🌙</div>
+            <h3>Tushunaman, shoshirmayman</h3>
+            <p>Xafa bo‘lganingni o‘chirish uchun majburlamayman. Vaqt kerak bo‘lsa — ol. Men shu yerda bo‘laman: tayyor bo‘lganingda bitta so‘zing kifoya, qolganini o‘zim tushunaman.</p>
+            <button type="button" class="btn btn-outline btn-block" data-share-template="upset">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              <span>«Vaqt kerak» deb yozib yuborish</span>
+            </button>
+          </div>
+
+          <div class="feel-panel" id="panel-talk" hidden>
+            <div class="panel-icon" aria-hidden="true">💌</div>
+            <h3>Yuragingdagini yoz</h3>
+            <p class="talk-note">G‘azabingni, xafaligingni yoki so‘ramoqchi bo‘lgan narsangni yoz — hammasi senga bog‘liq.</p>
+            <label class="sr-only" for="her-message">Uning xabari</label>
+            <textarea id="her-message" rows="4" maxlength="1000" placeholder="Shu yerga yoz..."></textarea>
+            <button type="button" class="btn btn-primary btn-block" id="send-her-message">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              <span>Xabarni yuborish</span>
+            </button>
+            <p class="share-hint" id="share-hint">Telegram yoki ulashish oynasi orqali yuborishing mumkin.</p>
+          </div>
+
+          <div class="direct-tg-wrap" id="direct-tg-wrap" hidden>
+            <a href="#" class="tg-direct-link" id="direct-tg-link" target="_blank" rel="noopener">Yoki to‘g‘ridan-to‘g‘ri Telegramda yozish →</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span class="footer-flower" aria-hidden="true">❦</span>
+        <p>Samimiyat bilan tayyorlandi · Faqat <span class="js-initial">A</span> uchun</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- YUBORISH OYNASI (BOTTOM SHEET) -->
+  <div class="share-sheet-backdrop" id="share-sheet-backdrop" hidden></div>
+  <section class="share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-sheet-title" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="share-sheet-title">Yuborish usulini tanla</h3>
+      <button type="button" class="sheet-close" id="share-sheet-close" aria-label="Oynani yopish">&times;</button>
+    </div>
+    <div class="sheet-preview" id="share-preview"></div>
+    <div class="sheet-actions">
+      <a class="sheet-option sheet-tg" id="sheet-tg-link" href="#" target="_blank" rel="noopener">
+        <span class="sheet-opt-icon tg-icon" aria-hidden="true">✈</span>
+        <span>Telegram orqali yuborish</span>
+      </a>
+      <button type="button" class="sheet-option" id="sheet-native-share" hidden>
+        <span class="sheet-opt-icon" aria-hidden="true">📱</span>
+        <span>Boshqa ilova bilan ulashish</span>
+      </button>
+      <button type="button" class="sheet-option" id="sheet-copy-btn">
+        <span class="sheet-opt-icon" aria-hidden="true">📋</span>
+        <span>Matnni nusxalash</span>
+      </button>
+    </div>
+    <p class="sheet-note">Telegram tugmasi chat tanlash oynasini ochadi — uning chatini tanlashing kifoya.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
